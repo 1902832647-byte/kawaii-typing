@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ 我只属于你 ✦</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kurenaido&display=swap');
+
+:root {
+  --pink: #ff6b9d;
+  --light-pink: #ffb3d1;
+  --pale: #fff0f5;
+  --red: #ff2d6b;
+  --dark: #2a0a1a;
+  --purple: #c084fc;
+  --cream: #fff8fb;
+  --blood: #8b0000;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--pale);
+  color: var(--dark);
+  font-family: 'DotGothic16', monospace;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* 自定义光标 */
+.cursor {
+  width: 20px; height: 20px;
+  border: 2px solid var(--pink);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: multiply;
+}
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--red);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+body:hover .cursor { background: rgba(255,107,157,0.15); }
+
+/* 像素爱心粒子 */
+.heart-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  font-size: 16px;
+  animation: heart-float 1.5s ease-out forwards;
+  image-rendering: pixelated;
+}
+@keyframes heart-float {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.3) rotate(20deg); }
+}
+
+/* 背景像素网格 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,107,157,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,107,157,0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 飘落樱花 */
+.sakura {
+  position: fixed;
+  top: -20px;
+  font-size: 14px;
+  animation: sakura-fall linear infinite;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.7;
+}
+@keyframes sakura-fall {
+  0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0.8; }
+  50% { transform: translateY(50vh) rotate(180deg) translateX(30px); }
+  100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+}
+
+/* 顶部警告条 */
+.yandere-bar {
+  background: var(--dark);
+  color: var(--light-pink);
+  text-align: center;
+  padding: 8px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+.yandere-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,107,157,0.2), transparent);
+  animation: shimmer 3s infinite;
+}
+@keyframes shimmer { to { left: 100%; } }
+
+/* 导航 */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  background: var(--cream);
+  border-bottom: 3px solid var(--pink);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 0 rgba(255,107,157,0.2);
+}
+nav a {
+  padding: 12px 20px;
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 12px;
+  letter-spacing: 2px;
+  border-right: 2px solid rgba(255,107,157,0.2);
+  transition: all 0.2s;
+  position: relative;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--pink);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+nav a:hover { background: rgba(255,107,157,0.1); color: var(--red); }
+nav a:hover::after { transform: scaleX(1); }
+
+/* 英雄区 */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* 像素角色 */
+.pixel-girl {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  margin-bottom: 24px;
+  animation: float 3s ease-in-out infinite;
+  position: relative;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* SVG像素角色 */
+.pixel-avatar {
+  animation: float 3s ease-in-out infinite;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 4px 8px rgba(255,107,157,0.4));
+}
+
+.hero-title {
+  font-size: clamp(28px, 6vw, 56px);
+  color: var(--dark);
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  line-height: 1.2;
+  position: relative;
+}
+
+.hero-title .highlight {
+  color: var(--red);
+  position: relative;
+  display: inline-block;
+}
+
+.hero-title .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 2px; left: 0; right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--pink) 0, var(--pink) 4px, transparent 4px, transparent 8px);
+  animation: dash-move 1s linear infinite;
+}
+@keyframes dash-move { to { background-position: 8px; } }
+
+.hero-sub {
+  font-size: 13px;
+  color: var(--pink);
+  letter-spacing: 3px;
+  margin-bottom: 32px;
+}
+
+/* 像素边框盒子 */
+.pixel-box {
+  background: white;
+  border: 3px solid var(--dark);
+  box-shadow: 4px 4px 0 var(--pink), 8px 8px 0 rgba(255,107,157,0.2);
+  padding: 20px 28px;
+  position: relative;
+  margin-bottom: 16px;
+  max-width: 480px;
+}
+.pixel-box::before {
+  content: '♥';
+  position: absolute;
+  top: -12px; left: 16px;
+  background: white;
+  padding: 0 6px;
+  color: var(--red);
+  font-size: 16px;
+}
+
+/* 病娇对话框 */
+.dialogue-box {
+  background: rgba(255,240,245,0.95);
+  border: 3px solid var(--pink);
+  box-shadow: 4px 4px 0 var(--dark);
+  padding: 16px 20px;
+  max-width: 380px;
+  margin: 0 auto 32px;
+  position: relative;
+  border-radius: 0;
+}
+.dialogue-box::before {
+  content: '';
+  position: absolute;
+  top: -12px; left: 24px;
+  border: 6px solid transparent;
+  border-bottom-color: var(--pink);
+}
+.dialogue-box::after {
+  content: '';
+  position: absolute;
+  top: -8px; left: 26px;
+  border: 4px solid transparent;
+  border-bottom-color: rgba(255,240,245,0.95);
+}
+.dialogue-text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--dark);
+}
+.dialogue-name {
+  font-size: 10px;
+  color: var(--pink);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+/* 按钮 */
+.btn-pixel {
+  display: inline-block;
+  background: var(--pink);
+  color: white;
+  border: 3px solid var(--dark);
+  box-shadow: 4px 4px 0 var(--dark);
+  padding: 10px 24px;
+  font-family: 'DotGothic16', monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: none;
+  transition: all 0.1s;
+  text-decoration: none;
+  margin: 6px;
+}
+.btn-pixel:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--dark);
+}
+.btn-pixel:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+.btn-pixel.dark {
+  background: var(--dark);
+  color: var(--light-pink);
+}
+.btn-pixel.red {
+  background: var(--red);
+}
+
+/* 心跳计数器 */
+.love-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--dark);
+  color: var(--light-pink);
+  padding: 10px 20px;
+  border: 3px solid var(--pink);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+.heart-count {
+  color: var(--red);
+  font-size: 20px;
+  animation: heartbeat 1s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* 分割线 */
+.pixel-divider {
+  text-align: center;
+  color: var(--pink);
+  letter-spacing: 4px;
+  margin: 48px 0 32px;
+  font-size: 14px;
+  position: relative;
+}
+.pixel-divider::before,
+.pixel-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 80px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--pink) 0, var(--pink) 4px, transparent 4px, transparent 8px);
+}
+.pixel-divider::before { right: calc(50% + 80px); }
+.pixel-divider::after { left: calc(50% + 80px); }
+
+/* 内容区 */
+.section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.section-title {
+  font-size: 20px;
+  letter-spacing: 4px;
+  color: var(--dark);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-title::before { content: '▶'; color: var(--pink); font-size: 14px; }
+
+/* 卡片网格 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border: 3px solid var(--dark);
+  box-shadow: 5px 5px 0 var(--pink);
+  padding: 20px 16px;
+  text-align: center;
+  transition: transform 0.1s, box-shadow 0.1s;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--pink) 0, var(--pink) 8px, var(--light-pink) 8px, var(--light-pink) 16px);
+}
+.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--pink);
+}
+.card-icon { font-size: 32px; margin-bottom: 12px; display: block; }
+.card-title { font-size: 13px; letter-spacing: 2px; color: var(--dark); margin-bottom: 8px; }
+.card-desc { font-size: 11px; color: #888; line-height: 1.6; font-family: sans-serif; }
+
+/* 病娇日记 */
+.diary {
+  background: #fffbfc;
+  border: 3px solid var(--dark);
+  box-shadow: 6px 6px 0 var(--pink);
+  padding: 28px;
+  position: relative;
+  line-height: 2;
+}
+.diary::before {
+  content: '秘密日记 ♥';
+  position: absolute;
+  top: -14px; left: 20px;
+  background: var(--pink);
+  color: white;
+  padding: 2px 12px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  border: 2px solid var(--dark);
+}
+.diary p {
+  font-size: 13px;
+  font-family: 'Zen Kurenaido', serif;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+.diary .red-text { color: var(--red); }
+.diary .scratch {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+/* 血迹装饰 */
+.blood-drip {
+  position: absolute;
+  top: 0; right: 40px;
+  width: 8px;
+  height: 40px;
+  background: linear-gradient(var(--blood), transparent);
+  border-radius: 0 0 4px 4px;
+}
+
+/* 像素进度条 */
+.pixel-progress {
+  margin-bottom: 16px;
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+.progress-bar {
+  height: 16px;
+  background: #f0e0e8;
+  border: 2px solid var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pink) 0, var(--pink) 8px,
+    var(--light-pink) 8px, var(--light-pink) 16px
+  );
+  transition: width 1.5s ease;
+  position: relative;
+}
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: white;
+  animation: progress-blink 0.5s step-end infinite;
+}
+@keyframes progress-blink { 50% { opacity: 0; } }
+
+/* 警告框 */
+.warning-box {
+  background: var(--dark);
+  color: var(--light-pink);
+  border: 3px solid var(--red);
+  padding: 16px 20px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 2;
+  position: relative;
+  margin: 24px 0;
+  animation: warning-pulse 2s ease-in-out infinite;
+}
+@keyframes warning-pulse {
+  0%, 100% { border-color: var(--red); }
+  50% { border-color: var(--pink); }
+}
+.warning-box::before {
+  content: '⚠ WARNING ⚠';
+  display: block;
+  color: var(--red);
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+/* 留言板 */
+.guestbook {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.message-item {
+  background: white;
+  border: 2px solid var(--pink);
+  box-shadow: 3px 3px 0 var(--dark);
+  padding: 14px 16px;
+  font-size: 12px;
+  line-height: 1.8;
+  position: relative;
+}
+.message-item .msg-from {
+  color: var(--red);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+/* 底部 */
+footer {
+  background: var(--dark);
+  color: var(--light-pink);
+  text-align: center;
+  padding: 32px 20px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  line-height: 2.5;
+  position: relative;
+  z-index: 2;
+}
+footer .footer-heart {
+  color: var(--red);
+  animation: heartbeat 1s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* 像素边框装饰 */
+.corner-deco {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  font-size: 20px;
+  opacity: 0.4;
+}
+.corner-deco.tl { top: 60px; left: 12px; }
+.corner-deco.tr { top: 60px; right: 12px; }
+.corner-deco.bl { bottom: 12px; left: 12px; }
+.corner-deco.br { bottom: 12px; right: 12px; }
+
+/* 闪烁星星 */
+.star {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  font-size: 12px;
+  animation: twinkle ease-in-out infinite;
+  color: var(--pink);
+  opacity: 0.5;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+/* 像素框架 */
+.pixel-frame {
+  border: 4px solid var(--dark);
+  box-shadow: 6px 6px 0 var(--pink), -2px -2px 0 var(--light-pink);
+  padding: 3px;
+  display: inline-block;
+}
+
+/* 状态栏 */
+.status-bar {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  justify-content: center;
+}
+.status-item {
+  background: white;
+  border: 2px solid var(--dark);
+  padding: 6px 14px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 2px 2px 0 var(--pink);
+}
+
+/* 打字机效果 */
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid var(--pink);
+  animation: typing 3s steps(20) 0.5s both, blink-caret 0.8s step-end infinite;
+  display: inline-block;
+  max-width: 100%;
+}
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes blink-caret { 50% { border-color: transparent; } }
+
+/* 响应式 */
+@media (max-width: 600px) {
+  .pixel-divider::before, .pixel-divider::after { width: 30px; }
+  nav a { padding: 10px 12px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 自定义光标 -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- 角落装饰 -->
+<div class="corner-deco tl">✦</div>
+<div class="corner-deco tr">✦</div>
+<div class="corner-deco bl">♥</div>
+<div class="corner-deco br">♥</div>
+
+<!-- 顶部警告条 -->
+<div class="yandere-bar">
+  ✦ あなただけを見ている ✦ 只看着你一个人 ✦ I'M WATCHING YOU ✦
+</div>
+
+<!-- 导航 -->
+<nav>
+  <a href="#home">🏠 主页</a>
+  <a href="#about">💌 关于</a>
+  <a href="#diary">📖 日记</a>
+  <a href="#gallery">🎨 画廊</a>
+  <a href="#message">💬 留言</a>
+</nav>
+
+<!-- 英雄区 -->
+<section class="hero" id="home">
+
+  <!-- 像素小人SVG -->
+  <svg class="pixel-avatar" width="80" height="100" viewBox="0 0 10 13" style="image-rendering:pixelated">
+    <!-- 头发 -->
+    <rect x="2" y="0" width="6" height="1" fill="#2a0a1a"/>
+    <rect x="1" y="1" width="8" height="3" fill="#2a0a1a"/>
+    <rect x="1" y="4" width="1" height="2" fill="#2a0a1a"/>
+    <rect x="8" y="4" width="1" height="2" fill="#2a0a1a"/>
+    <!-- 脸 -->
+    <rect x="2" y="2" width="6" height="4" fill="#ffe0ea"/>
+    <!-- 眼睛 -->
+    <rect x="3" y="4" width="1" height="1" fill="#c084fc"/>
+    <rect x="6" y="4" width="1" height="1" fill="#c084fc"/>
+    <!-- 腮红 -->
+    <rect x="2" y="5" width="1" height="1" fill="#ff6b9d" opacity="0.5"/>
+    <rect x="7" y="5" width="1" height="1" fill="#ff6b9d" opacity="0.5"/>
+    <!-- 嘴 -->
+    <rect x="4" y="6" width="2" height="1" fill="#ff2d6b"/>
+    <!-- 身体 -->
+    <rect x="3" y="7" width="4" height="4" fill="#ff6b9d"/>
+    <rect x="2" y="8" width="1" height="3" fill="#ff6b9d"/>
+    <rect x="7" y="8" width="1" height="3" fill="#ff6b9d"/>
+    <!-- 腿 -->
+    <rect x="3" y="11" width="2" height="2" fill="#2a0a1a"/>
+    <rect x="5" y="11" width="2" height="2" fill="#2a0a1a"/>
+    <!-- 小刀（道具） -->
+    <rect x="8" y="7" width="1" height="3" fill="#aaa"/>
+    <rect x="8" y="6" width="1" height="1" fill="#ccc"/>
+  </svg>
+
+  <h1 class="hero-title">
+    ✦ 欢迎来到 <span class="highlight">我的世界</span> ✦
+  </h1>
+  <p class="hero-sub">あなたはずっとここにいてね。。。你要一直在这里哦</p>
+
+  <div class="dialogue-box">
+    <div class="dialogue-name">♥ 小桃 说：</div>
+    <div class="dialogue-text" id="dialogueText">
+      <span class="typewriter">哈哈哈……你终于来了呢。我一直在等你哦♡</span>
+    </div>
+  </div>
+
+  <div>
+    <a href="#about" class="btn-pixel">进入 ♥</a>
+    <a href="#diary" class="btn-pixel dark">看看日记</a>
+  </div>
+
+  <div class="love-counter">
+    <span>好感度</span>
+    <span class="heart-count" id="heartCount">❤ 999</span>
+    <span>/ 999</span>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-item">🌸 状态：等待中</div>
+    <div class="status-item">👁 目标：锁定</div>
+    <div class="status-item">🔪 心情：良好</div>
+  </div>
+</section>
+
+<!-- 关于 -->
+<section class="section" id="about">
+  <div class="pixel-divider">✦ ABOUT ✦</div>
+
+  <div class="section-title">关于小桃</div>
+
+  <div class="pixel-box" style="max-width:100%; margin-bottom: 32px;">
+    <p style="font-size:13px; line-height:2; font-family:sans-serif; color:#444;">
+      大家好，我是 <strong style="color:var(--red)">小桃</strong>。<br>
+      表面上是个普通的二次元少女，喜欢画画、听歌和吃草莓大福。<br>
+      <span style="color:var(--pink)">但是……</span>被我喜欢上的人就别想逃走了哦。<br>
+      <small style="color:#bbb;">（开玩笑的啦——也许？）</small>
+    </p>
+  </div>
+
+  <div class="section-title">能力值</div>
+
+  <div class="pixel-progress">
+    <div class="progress-label"><span>💕 可爱度</span><span>99/100</span></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:99%"></div></div>
+  </div>
+  <div class="pixel-progress">
+    <div class="progress-label"><span>🔪 危险度</span><span>???/100</span></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+  </div>
+  <div class="pixel-progress">
+    <div class="progress-label"><span>🎨 画技</span><span>88/100</span></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+  </div>
+  <div class="pixel-progress">
+    <div class="progress-label"><span>😊 正常度</span><span>12/100</span></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:12%"></div></div>
+  </div>
+
+  <div class="warning-box">
+    如果你跟别人说话太多的话……<br>
+    呵呵。你知道我会做什么的，对吧？♡
+  </div>
+
+  <div class="card-grid" style="margin-top:32px;">
+    <div class="card">
+      <span class="card-icon">🍓</span>
+      <div class="card-title">喜欢</div>
+      <div class="card-desc">草莓、雨天、你的名字、在你不知道的时候看着你</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🚫</span>
+      <div class="card-title">讨厌</div>
+      <div class="card-desc">接近你的人、你的前任、你离我太远的时候</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">✨</span>
+      <div class="card-title">梦想</div>
+      <div class="card-desc">和你在一起，永远永远，谁也别想把你带走</div>
+    </div>
+  </div>
+</section>
+
+<!-- 日记 -->
+<section class="section" id="diary">
+  <div class="pixel-divider">✦ DIARY ✦</div>
+  <div class="section-title">秘密日记</div>
+
+  <div class="diary">
+    <div class="blood-drip"></div>
+    <p>📅 X月X日 晴</p>
+    <p>今天终于鼓起勇气和你说话了。你笑的时候……</p>
+    <p>我的心脏跳得好快，快到我以为它要从胸口蹦出来了。</p>
+    <p>你不知道我有多高兴。<span class="red-text">也不知道我多怕你消失。</span></p>
+    <br>
+    <p>📅 X月X日 阴</p>
+    <p>你今天跟那个<span class="scratch">讨厌的家伙</span>聊了很久。</p>
+    <p>没关系的。我只是记下来了而已。<span class="red-text">只是记下来而已。</span></p>
+    <br>
+    <p>📅 X月X日 🌸</p>
+    <p>你说我很可爱！！！！！！</p>
+    <p>我把这一页撕下来夹在了我最喜欢的书里。</p>
+    <p style="font-size:11px; color:#bbb;">（下面几页被撕掉了）</p>
+  </div>
+</section>
+
+<!-- 画廊 -->
+<section class="section" id="gallery">
+  <div class="pixel-divider">✦ GALLERY ✦</div>
+  <div class="section-title">像素画廊</div>
+
+  <div class="card-grid">
+    <!-- 像素画：心 -->
+    <div class="card" style="padding:12px;">
+      <svg width="64" height="64" viewBox="0 0 8 8" style="image-rendering:pixelated; margin-bottom:8px;">
+        <rect x="1" y="2" width="2" height="1" fill="#ff2d6b"/>
+        <rect x="5" y="2" width="2" height="1" fill="#ff2d6b"/>
+        <rect x="0" y="3" width="8" height="2" fill="#ff2d6b"/>
+        <rect x="1" y="5" width="6" height="1" fill="#ff2d6b"/>
+        <rect x="2" y="6" width="4" height="1" fill="#ff2d6b"/>
+        <rect x="3" y="7" width="2" height="1" fill="#ff2d6b"/>
+      </svg>
+      <div class="card-title">像素心</div>
+    </div>
+    <!-- 像素画：星 -->
+    <div class="card" style="padding:12px;">
+      <svg width="64" height="64" viewBox="0 0 8 8" style="image-rendering:pixelated; margin-bottom:8px;">
+        <rect x="3" y="0" width="2" height="2" fill="#ffdd00"/>
+        <rect x="0" y="3" width="8" height="2" fill="#ffdd00"/>
+        <rect x="2" y="2" width="4" height="4" fill="#ffdd00"/>
+        <rect x="1" y="5" width="2" height="2" fill="#ffdd00"/>
+        <rect x="5" y="5" width="2" height="2" fill="#ffdd00"/>
+      </svg>
+      <div class="card-title">像素星</div>
+    </div>
+    <!-- 像素画：花 -->
+    <div class="card" style="padding:12px;">
+      <svg width="64" height="64" viewBox="0 0 8 8" style="image-rendering:pixelated; margin-bottom:8px;">
+        <rect x="3" y="0" width="2" height="2" fill="#ff6b9d"/>
+        <rect x="0" y="3" width="2" height="2" fill="#ff6b9d"/>
+        <rect x="6" y="3" width="2" height="2" fill="#ff6b9d"/>
+        <rect x="3" y="6" width="2" height="2" fill="#ff6b9d"/>
+        <rect x="2" y="2" width="4" height="4" fill="#ff6b9d"/>
+        <rect x="3" y="3" width="2" height="2" fill="#ffdd00"/>
+      </svg>
+      <div class="card-title">像素花</div>
+    </div>
+    <!-- 像素画：月亮 -->
+    <div class="card" style="padding:12px;">
+      <svg width="64" height="64" viewBox="0 0 8 8" style="image-rendering:pixelated; margin-bottom:8px;">
+        <rect x="2" y="1" width="4" height="1" fill="#c084fc"/>
+        <rect x="1" y="2" width="5" height="1" fill="#c084fc"/>
+        <rect x="1" y="3" width="4" height="1" fill="#c084fc"/>
+        <rect x="1" y="4" width="4" height="1" fill="#c084fc"/>
+        <rect x="1" y="5" width="5" height="1" fill="#c084fc"/>
+        <rect x="2" y="6" width="4" height="1" fill="#c084fc"/>
+        <rect x="4" y="2" width="2" height="5" fill="#fff0f5"/>
+      </svg>
+      <div class="card-title">像素月</div>
+    </div>
+  </div>
+</section>
+
+<!-- 留言板 -->
+<section class="section" id="message">
+  <div class="pixel-divider">✦ MESSAGE ✦</div>
+  <div class="section-title">留言板</div>
+
+  <div class="guestbook">
+    <div class="message-item">
+      <div class="msg-from">♥ 访客#001</div>
+      好可爱的网站！！小桃酱加油！
+    </div>
+    <div class="message-item">
+      <div class="msg-from">♥ 访客#002</div>
+      病娇设定yyds，请继续更新日记！
+    </div>
+    <div class="message-item" style="border-color:var(--red)">
+      <div class="msg-from" style="color:#888">♥ 已删除的留言</div>
+      <span style="color:#ddd;">██████████████████████</span><br>
+      <small style="color:#bbb; font-family:sans-serif;">（此留言已被网站主人删除。那个人……不会再出现了。）</small>
+    </div>
+  </div>
+
+  <div style="margin-top:28px; text-align:center;">
+    <div class="pixel-box" style="display:inline-block; text-align:left;">
+      <p style="font-size:12px; letter-spacing:2px; color:var(--pink); margin-bottom:8px;">留下你的印记 ♡</p>
+      <textarea style="width:100%; min-width:280px; background:#fff0f5; border:2px solid var(--pink); padding:10px; font-family:'DotGothic16',monospace; font-size:12px; resize:vertical; outline:none; color:var(--dark);" rows="3" placeholder="写下你想说的话……"></textarea>
+      <br>
+      <button class="btn-pixel" onclick="addMessage()" style="margin-top:10px; width:100%;">发送 ♥</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>✦ © 小桃的秘密花园 ✦</div>
+  <div>Made with <span class="footer-heart">♥</span> and a little bit of obsession</div>
+  <div style="margin-top:8px; color:rgba(255,179,209,0.4); font-size:10px;">你已经在这里待了 <span id="visitTime">0</span> 秒了。不要走哦。</div>
+</footer>
+
+<script>
+// 光标
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursorDot');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  dot.style.left = e.clientX + 'px';
+  dot.style.top = e.clientY + 'px';
+});
+
+// 点击爱心粒子
+const hearts = ['♥','❤','💕','💗','💖','🌸','✦','★'];
+document.addEventListener('click', e => {
+  for (let i = 0; i < 5; i++) {
+    const p = document.createElement('div');
+    p.className = 'heart-particle';
+    p.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    p.style.left = (e.clientX + (Math.random()-0.5)*30) + 'px';
+    p.style.top = (e.clientY + (Math.random()-0.5)*20) + 'px';
+    p.style.color = ['#ff6b9d','#ff2d6b','#c084fc','#ffb3d1'][Math.floor(Math.random()*4)];
+    p.style.animationDelay = (Math.random()*0.3) + 's';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1800);
+  }
+});
+
+// 飘落樱花
+const sakuraEmojis = ['🌸','✿','❀','✾'];
+for (let i = 0; i < 12; i++) {
+  const s = document.createElement('div');
+  s.className = 'sakura';
+  s.textContent = sakuraEmojis[Math.floor(Math.random() * sakuraEmojis.length)];
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.animationDuration = (8 + Math.random() * 8) + 's';
+  s.style.animationDelay = (Math.random() * 8) + 's';
+  s.style.fontSize = (10 + Math.random() * 10) + 'px';
+  document.body.appendChild(s);
+}
+
+// 星星
+for (let i = 0; i < 15; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.textContent = ['✦','✧','★','☆'][Math.floor(Math.random()*4)];
+  star.style.left = Math.random() * 100 + 'vw';
+  star.style.top = (60 + Math.random() * 80) + 'vh';
+  star.style.animationDuration = (2 + Math.random() * 4) + 's';
+  star.style.animationDelay = (Math.random() * 4) + 's';
+  document.body.appendChild(star);
+}
+
+// 访问时间
+let seconds = 0;
+setInterval(() => {
+  seconds++;
+  const el = document.getElementById('visitTime');
+  if (el) el.textContent = seconds;
+}, 1000);
+
+// 对话框循环
+const lines = [
+  '哈哈哈……你终于来了呢。我一直在等你哦♡',
+  '你知道吗……我把你说的每句话都记住了。',
+  '不要去看别人。只看我就好了。',
+  '你笑起来真好看。只能让我一个人看到哦。',
+  '今天也要在这里多待一会儿哦？♡',
+];
+let lineIdx = 0;
+setInterval(() => {
+  lineIdx = (lineIdx + 1) % lines.length;
+  const el = document.getElementById('dialogueText');
+  if (el) {
+    el.innerHTML = `<span style="display:inline-block; overflow:hidden; border-right:3px solid var(--pink); white-space:nowrap; animation:typing 2s steps(25) both, blink-caret 0.8s step-end infinite; max-width:100%">${lines[lineIdx]}</span>`;
+  }
+}, 4000);
+
+// 添加留言
+function addMessage() {
+  const ta = document.querySelector('textarea');
+  const text = ta.value.trim();
+  if (!text) return;
+  const div = document.createElement('div');
+  div.className = 'message-item';
+  div.innerHTML = `<div class="msg-from">♥ 新访客</div>${text}`;
+  div.style.animation = 'none';
+  div.style.borderColor = 'var(--purple)';
+  document.querySelector('.guestbook').appendChild(div);
+  ta.value = '';
+}
+
+// 进度条动画
+setTimeout(() => {
+  document.querySelectorAll('.progress-fill').forEach(bar => {
+    const w = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => bar.style.width = w, 100);
+  });
+}, 500);
+</script>
+</body>
+</html>
